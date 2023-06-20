@@ -36,4 +36,7 @@ quAPL should now be usable in the current workspace.
 
 In this guide we will only go through the basics of quAPL. We highly recommend checking out a separate introduction to APL, here are a few of them:
 * Mastering Dyalog APL, in particular its introduction chapter: [Mastering Dyalog APL](https://mastering.dyalog.com/Introduction.html)
-* Learning APL: Goes into less detail than Mastering Dyalog APL but still very good resource: [Learning APL](https://xpqz.github.io/learnapl/intro.html)
+* Learning APL, Goes into less detail than Mastering Dyalog APL but still very good resource: [Learning APL](https://xpqz.github.io/learnapl/intro.html)
+
+## Creating qubits
+
