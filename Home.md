@@ -174,7 +174,6 @@ In the same way if we want to insert a qubit that is in a different state that i
 >
 > Because APL starting index is 1, when referencing qubits in APL, we need to add 1 to our index, even though in our registers the first item starts at 0.
 
-
 There are two included tools that we can use to display the contents in a register.
 We can show the vector state:
 ```APL
@@ -227,3 +226,166 @@ To do that we simply unthread the vector state:
 └─┴~──────────→┘
 ```
 
+## Measuring
+
+Of course, you can have as many qubits as you want, but if you cannot measure them they are completely useless.
+To measure a qubit in quAPL, you can simply use the `measure` function:
+
+```APL
+      mlt.measure sng.q0
+┌→──────┬─┐
+│┌→────┐│1│
+│↓┌→┬─┐││0│
+│││0│1│││ │
+│││ │0↓││ │
+││└─┴→┘││ │
+│└────→┘↓ ↓
+└──────→┴→┘
+```
+
+Let's unpack what measure returns. 
+On the left column, `measure` will return all of the measured qubits, where the left side of each item indicates the index of the measured qubit, and the right the state that was measured. 
+On the left we get the resulting vector state.
+
+This return makes more sense when measuring a qubit in a vector state containing multiple qubits.
+Lets say we have a 2 qubit register, where the first qubit in a perfect superposition and the second qubit is in the ground state:
+```APL
+      reg2←circuit.reg 2
+      reg2[1;2] ← ⊂gates.H +.× sng.q0
+      reg2
+┌→┬────────────┐
+↓0│0.7071067812│
+│ │0.7071067812↓
+├─┼~──────────→┤
+│1│1           │
+│ │0           ↓
+└─┴~──────────→┘
+```
+
+We can measure specific qubits by passing their index (starting with 0) as a left side argument.
+When measuring qubit number 1, nothing changes:
+
+```APL
+      vs ← circuit.thread_reg reg2
+      vs
+0.7071067812
+0
+0.7071067812
+0
+      1 mlt.measure vs
+┌→──────┬────────────┐
+│┌→────┐│0.7071067812│
+│↓┌→┬─┐││0           │
+│││1│1│││0.7071067812│
+│││ │0↓││0           │
+││└─┴→┘││            │
+│└────→┘↓            ↓
+└──────→┴~──────────→┘
+```
+
+We can see that we measure that qubit number 1 is in the ground state and our vector state remains the same. 
+However, when measure qubit number 0:
+
+```APL
+      0 mlt.measure vs
+┌→──────┬─┐
+│┌→────┐│0│
+│↓┌→┬─┐││0│
+│││0│0│││1│
+│││ │1↓││0│
+││└─┴→┘││ │
+│└────→┘↓ ↓
+└──────→┴→┘
+```
+
+We see that the vector state now collapsed to a specific state.
+Measuring rolls the dice for you, and chooses a specific state based on the probabilities of that state. 
+If we measure qubit 0 in the same vector state again there is a %50 chance of getting that qubit in the ground state instead:
+
+```
+      0 mlt.measure vs
+┌→──────┬─┐
+│┌→────┐│1│
+│↓┌→┬─┐││0│
+│││0│1│││0│
+│││ │0↓││0│
+││└─┴→┘││ │
+│└────→┘↓ ↓
+└──────→┴→┘
+```
+
+For another example of how measure works, let's say I have a register with 3 qubits, all of them in a perfect superposition:
+
+```APL
+  reg3
+┌→┬────────────┐
+↓0│0.7071067812│
+│ │0.7071067812↓
+├─┼~──────────→┤
+│1│0.7071067812│
+│ │0.7071067812↓
+├─┼~──────────→┤
+│2│0.7071067812│
+│ │0.7071067812↓
+└─┴~──────────→┘
+```
+
+We can measure qubit 1:
+
+```APL
+      1 mlt.measure circuit.thread_reg reg3
+┌→──────┬───┐
+│┌→────┐│0.5│
+│↓┌→┬─┐││0.5│
+│││1│1│││0  │
+│││ │0↓││0  │
+││└─┴→┘││0.5│
+│└────→┘│0.5│
+│       │0  │
+│       ↓0  ↓
+└──────→┴~─→┘
+```
+
+As we can see only qubit 1 has collapsed the other 2 remain in the superposition.
+We can also measure only qubits 0 and 2:
+
+```APL
+      0 2 mlt.measure circuit.thread_reg reg3
+┌→──────┬────────────┐
+│┌→────┐│0.7071067812│
+│↓┌→┬─┐││0           │
+│││0│1│││0.7071067812│
+│││ │0↓││0           │
+││└─┴→┘││0           │
+│├────→┤│0           │
+││┌→┬─┐││0           │
+│││2│1│││0           │
+│││ │0↓││            │
+││└─┴→┘││            │
+│└────→┘↓            ↓
+└──────→┴~──────────→┘
+```
+
+And finally, passing no left side argument will measure all of the qubits in the vector state:
+
+```APL
+      mlt.measure circuit.thread_reg reg3
+┌→──────┬─┐
+│┌→────┐│0│
+│↓┌→┬─┐││1│
+│││0│1│││0│
+│││ │0↓││0│
+││└─┴→┘││0│
+│├────→┤│0│
+││┌→┬─┐││0│
+│││1│1│││0│
+│││ │0↓││ │
+││└─┴→┘││ │
+│├────→┤│ │
+││┌→┬─┐││ │
+│││2│0│││ │
+│││ │1↓││ │
+││└─┴→┘││ │
+│└────→┘↓ ↓
+└──────→┴→┘
+```
