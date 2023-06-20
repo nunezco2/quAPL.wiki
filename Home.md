@@ -15,6 +15,6 @@ Before following with the installation process, we recommend ready the getting s
 
 Tatin is APL's package manager. With it, we will be able to install quAPL and any other APL package that are available there. For detail instructions on how to install tatin please see their [official documentation](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html). If you want to get quAPL running as fast as you can, here are the steps you have to take:
 
-* Download the latest version of Tatin client from their (release page)[https://github.com/aplteam/Tatin/releases]
+* Download the latest version of Tatin client from their [release page](https://github.com/aplteam/Tatin/releases)
 * Create the `MyUCMDs/` folder. 
 
