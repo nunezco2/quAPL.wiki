@@ -19,3 +19,15 @@ Tatin is APL's package manager. With it, we will be able to install quAPL and an
 * Create the `MyUCMDs/` folder:
   * For Windows the location should be: `C:\Users\<username>\Documents\MyUCMs\`
   * For Linux and Mac OS the location should be: `/home/<username>/MyUCMDs/`
+* Unzip Tatin client into the newly generated folder.
+* From Dyalog, run: `]Tatin.Init` (you do this by typing the command in the editor and pressing enter)
+
+## Getting quAPL into the workspace
+
+Once Tatin is installed simply run:
+
+```APL
+    ]tatin.LoadPackages [tatin-test]quAPL
+```
+
+quAPL should now be usable in the current workspace.
