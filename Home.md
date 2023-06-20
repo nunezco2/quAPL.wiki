@@ -4,4 +4,17 @@ Welcome to the quAPL wiki!
 
 ## Installing Dyalog
 
-Because of the heavy use of custom glyphs (the special symbols APL uses, like `⍝` or `⍨`) you need to install the Dyalog IDE to properly be able to run and use quAPL. To install Dyalog download the correct version from [here](https://www.dyalog.com/download-zone.htm?p=download)
+Because of the heavy use of custom glyphs (the special symbols APL uses, like `⍝` or `⍨`) you need to install the Dyalog IDE to properly be able to run and use quAPL. To install Dyalog download the correct version from [here](https://www.dyalog.com/download-zone.htm?p=download). Dyalog also provides specific OS installation in [this page](https://docs.dyalog.com/18.2/setup_readme.htm)
+
+Once Dyalog is installed you should see a window like this:
+<img width="1160" alt="image" src="https://github.com/nunezco2/quAPL/assets/38033108/eb8d0015-7ed1-412d-9188-ff010e70fbf4">
+
+Before following with the installation process, we recommend ready the getting started section ADD A LINK TO THE GETTING STARTED PAGE
+
+## Installing Tatin
+
+Tatin is APL's package manager. With it, we will be able to install quAPL and any other APL package that are available there. For detail instructions on how to install tatin please see their [official documentation](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html). If you want to get quAPL running as fast as you can, here are the steps you have to take:
+
+* Download the latest version of Tatin client from their (release page)[https://github.com/aplteam/Tatin/releases]
+* Create the `MyUCMDs/` folder. 
+
