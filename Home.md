@@ -40,5 +40,50 @@ In this guide we will only go through the basics of quAPL. We highly recommend c
 
 ## Basic Code Structure
 
-## Creating qubits
+quAPL is structured into separate namespaces. 
+These namespaces are grouped based on what the code inisde of them is.
+To access anything inside of quAPL one needs to start the call through the general workspace `##`. 
+Because of this and through the rest of this documents we will assume that there is a reference in the current workspace to all of the namepsaces in quAPL. 
+To do that simply copy the following commands: 
+
+```APL
+     sng ← ##.quAPL.sng
+     mlt ← ##.quAPL.mlt
+     gates ← ##.quAPL.gates
+     circuit ← ##.quAPL.circuit 
+     show ← ##.quAPL.show
+```
+## Creating and Manipulating qubits
+
+We cannot achieve anything without first having qubits to play with.
+To create a qubit in the ground state we call the q0 function:
+
+```APL
+      qa ← sng.q0
+      qa
+1
+0
+```
+
+To create an excited qubit:
+
+```APL
+      qb ← sng.q1
+      qb
+0
+1
+```
+
+We can also create a qubit in an arbitrary superposition:
+
+```APL
+    qc←sng.qx 0.2 0.8
+    qc
+0.9363291776
+0.3511234416
+```
+
+**NOTE**
+
+When using qx, you pass the probability of the qubit being in the ground step followed by the probability of the qubit in the excited state. Do not try creating a qubit with the state prefix directly since qx will only store the square root of the passed numbers.
 
