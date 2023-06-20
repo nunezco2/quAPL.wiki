@@ -83,7 +83,7 @@ We can also create a qubit in an arbitrary superposition:
 0.3511234416
 ```
 
-**NOTE**
-
-When using qx, you pass the probability of the qubit being in the ground step followed by the probability of the qubit in the excited state. Do not try creating a qubit with the state prefix directly since qx will only store the square root of the passed numbers.
+>**NOTE**
+>When using qx, you pass the probability of the qubit being in the ground step followed by the probability of the qubit in the excited state. 
+>Do not try creating a qubit with the state prefix directly since qx will only store the square root of the passed numbers.
 
