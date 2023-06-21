@@ -4,19 +4,19 @@ Welcome to the quAPL wiki!
 
 ## Installing Dyalog
 
-Because of the heavy use of custom glyphs (the special symbols APL uses, like `⍝` or `⍨`) you need to install the Dyalog IDE to properly be able to run and use quAPL. To install Dyalog download the correct version from [here](https://www.dyalog.com/download-zone.htm?p=download). Dyalog also provides specific OS installation in [this page](https://docs.dyalog.com/18.2/setup_readme.htm)
+Because of the heavy use of custom glyphs (the special symbols APL uses, like `⍝` or `⍨`) you need to install the Dyalog IDE to properly be able to run and use quAPL. To install Dyalog download the correct version from [here](https://www.dyalog.com/download-zone.htm?p=download). Dyalog also provides specific OS installation in [this page.](https://docs.dyalog.com/18.2/setup_readme.htm)
 
 Once Dyalog is installed you should see a window like this:
 <img width="1160" alt="image" src="https://github.com/nunezco2/quAPL/assets/38033108/eb8d0015-7ed1-412d-9188-ff010e70fbf4">
 
 ## Installing Tatin
 
-Tatin is APL's package manager. With it, we will be able to install quAPL and any other APL package that are available there. For detail instructions on how to install tatin please see their [official documentation](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html). If you want to get quAPL running as fast as you can, here are the steps you have to take:
+Tatin is APL's package manager. With it, we will be able to install quAPL and any other APL package that are available there. For detail instructions on how to install Tatin please see their [official documentation](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html). If you want to get quAPL running as fast as you can, here are the steps you have to take:
 
 * Download the latest version of Tatin client from their [release page](https://github.com/aplteam/Tatin/releases)
 * Create the `MyUCMDs/` folder:
   * For Windows the location should be: `C:\Users\<username>\Documents\MyUCMs\`
-  * For Linux and Mac OS the location should be: `/home/<username>/MyUCMDs/`
+  * For Linux and macOS the location should be: `/home/<username>/MyUCMDs/`
 * Unzip Tatin client into the newly generated folder.
 * From Dyalog, run: `]Tatin.Init` (you do this by typing the command in the editor and pressing enter)
 
@@ -34,14 +34,14 @@ quAPL should now be usable in the current workspace.
 
 In this guide we will only go through the basics of quAPL. We highly recommend checking out a separate introduction to APL, here are a few of them:
 * Mastering Dyalog APL, in particular its introduction chapter: [Mastering Dyalog APL](https://mastering.dyalog.com/Introduction.html)
-* Learning APL, Goes into less detail than Mastering Dyalog APL but still very good resource: [Learning APL](https://xpqz.github.io/learnapl/intro.html)
+* Learning APL, Goes into less detail than Mastering Dyalog APL but still very good resource: [Learning APL.](https://xpqz.github.io/learnapl/intro.html)
 
 ## Basic Code Structure
 
 quAPL is structured into separate namespaces. 
-These namespaces are grouped based on what the code inisde of them is.
-To access anything inside of quAPL one needs to start the call through the general workspace `##`. 
-Because of this, rest of this documents we will assume that there is a reference in the current workspace to all of the namespaces in quAPL. 
+These namespaces are grouped based on what the code inside of them is.
+To access anything inside quAPL one needs to start the call through the general workspace `##`. 
+Because of this, rest of this document we will assume that there is a reference in the current workspace to all the namespaces in quAPL. 
 To do that simply copy the following commands: 
 
 ```APL
@@ -88,7 +88,7 @@ We can also create a qubit in an arbitrary superposition:
 
 
 
-Because the gates are just matrices, applying gates to qubits is as simple as perfomring a matrix multiplication operation (represeneted by `+.×` in APL)
+Because the gates are just matrices, applying gates to qubits is as simple as performing a matrix multiplication operation (represented by `+.×` in APL).
 
 The gates are stored in the `gates` namespace:
 ```APL
@@ -97,7 +97,7 @@ The gates are stored in the `gates` namespace:
 0.7071067812 ¯0.7071067812
 ```
 
-We can apply a Hadmard gate:
+We can apply a Hadamard gate:
 
 ```APL
       gates.H +.× qa
@@ -194,7 +194,7 @@ Or we can show each qubit's vector state in the register:
 ```
 
 Having registers is nice, but when working with multiple qubits, one usually likes to work with a vector state of all the qubits directly.
-To do this we can simply threading the register:
+To do this, we can simply thread the register:
 
 ```APL
       vs← circuit.thread_reg reg3
@@ -244,11 +244,11 @@ To measure a qubit in quAPL, you can simply use the `measure` function:
 ```
 
 Let's unpack what measure returns. 
-On the left column, `measure` will return all of the measured qubits, where the left side of each item indicates the index of the measured qubit, and the right the state that was measured. 
+On the left column, `measure` will return all the measured qubits, where the left side of each item indicates the index of the measured qubit, and the right the state that was measured. 
 On the left we get the resulting vector state.
 
 This return makes more sense when measuring a qubit in a vector state containing multiple qubits.
-Lets say we have a 2 qubit register, where the first qubit in a perfect superposition and the second qubit is in the ground state:
+Let's say we have a 2 qubit register, where the first qubit in a perfect superposition and the second qubit is in the ground state:
 ```APL
       reg2←circuit.reg 2
       reg2[1;2] ← ⊂gates.H +.× sng.q0
@@ -302,7 +302,7 @@ We see that the vector state now collapsed to a specific state.
 Measuring rolls the dice for you, and chooses a specific state based on the probabilities of that state. 
 If we measure qubit 0 in the same vector state again there is a %50 chance of getting that qubit in the ground state instead:
 
-```
+```APL
       0 mlt.measure vs
 ┌→──────┬─┐
 │┌→────┐│1│
@@ -317,7 +317,7 @@ If we measure qubit 0 in the same vector state again there is a %50 chance of ge
 For another example of how measure works, let's say I have a register with 3 qubits, all of them in a perfect superposition:
 
 ```APL
-  reg3
+      reg3
 ┌→┬────────────┐
 ↓0│0.7071067812│
 │ │0.7071067812↓
@@ -366,7 +366,7 @@ We can also measure only qubits 0 and 2:
 └──────→┴~──────────→┘
 ```
 
-And finally, passing no left side argument will measure all of the qubits in the vector state:
+And finally, passing no left side argument will measure all the qubits in the vector state:
 
 ```APL
       mlt.measure circuit.thread_reg reg3
@@ -389,3 +389,92 @@ And finally, passing no left side argument will measure all of the qubits in the
 │└────→┘↓ ↓
 └──────→┴→┘
 ```
+
+## Circuit Stages
+
+Applying individual gates to individual qubits manually with quAPL might be simple but applying specific gates to a whole register or vector state, not so much.
+With the `stage` function we can apply any gate (including 2 qubit gates) to any specific qubit in a vector state.
+Let's go back to the mixed 3 qubit register: 
+
+```APL
+      reg3
+┌→┬────────────┐
+↓0│0           │
+│ │1           ↓
+├─┼~──────────→┤
+│1│0.7071067812│
+│ │0.7071067812↓
+├─┼~──────────→┤
+│2│1           │
+│ │0           ↓
+└─┴~──────────→┘
+```
+
+If I wanted to apply a Hadamard gate to qubit 2, with the `stage` function that is very simple.
+
+First we convert the register to a vector state:
+
+```APL
+      vs ← circuit.thread_reg reg3
+      vs
+0
+0
+0
+0
+0.7071067812
+0
+0.7071067812
+0
+```
+
+And we simply apply the circuit stage that we want:
+
+```APL
+      ((2) (⊂gates.H)) circuit.stage vs
+0
+0
+0
+0
+0.5
+0.5
+0.5
+0.5
+```
+
+As we can see a Hadamard gate has effectively been applied to qubit 2.
+
+> **NOTE**
+>
+> It is important to pass the left side argument of stage correctly. 
+> The left side argument is composed of 2 elements, first are the index of the qubits you are applying the gates and the second what gates are being applied to the same ordered qubits.
+> Note that both the indices and gates are in their own parenthesis and also note that when a single gate is being applied, this needs to be enclosed with the glyph `⊂`.
+
+Let's do an example with a 2 qubit gate and single qubit gate at the same time.
+
+If we take the original vector state and apply a CNOT gate to qubits 0 and 2 and another Hadamard gate to qubit 1, the code looks like:
+
+```APL
+      res ← ((0 2 1) (gates.CNOT gates.H)) circuit.stage vs
+      res
+0
+0
+0
+0
+0
+1
+0
+0
+      circuit.unthread_vs res
+┌→┬─┐
+↓0│0│
+│ │1↓
+├─┼→┤
+│1│1│
+│ │0↓
+├─┼→┤
+│2│0│
+│ │1↓
+└─┴→┘
+```
+
+As we can see, both gates have been applied to the correct gates at the same time.
