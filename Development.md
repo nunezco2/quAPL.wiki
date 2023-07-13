@@ -88,12 +88,98 @@ This will result in the editor being opened:
 
 ## Working with Tests
 
+### Tests Environment
+
+To properly run tests with the `Tester2` Package we need to first create a folder called `TestCases` inside `APLSource`. These folder should contain the following 4 files:
+
+* Initial: This file takes care of intializing anything that **every** test in the project needs to have before the test runs. For us that file looks like:
+
+    ```APL 
+        Initial
+        quapl←#.quapl
+    ```
+* Prepare: This file is responsible for creating the Tester object, and dealing with the testing environment in general. The main difference between prepare and initial is that prepare deals with the preparation of the tester object, while initial deals with the preparation of whatever the code being tested needs. Our prepare file looks like this:
+
+    ```APL 
+        Prepare;testPath;testFilename;ask;answer;options;flag;ind
+        ⍝ Creates an instance of the class `Tester2` named `T` and configures it for
+        ⍝ Assumes that the project is handled by the project manager "Cider", and that there is
+        ⍝ a namespace ##.CiderConfig available with the Cider config parameters.
+        ⍝ As a side effect is creates a folder "TestResults" in the project's root folder if the
+        ⍝ user wants to do code coverage with the `CodeCoverage` class.
+        ⎕IO←1 ⋄ ⎕ML←1
+        T←⎕NEW Tester2 ⎕THIS
+        testPath←##.CiderConfig.HOME,'/TestResults'
+    ```
+* RunTests: Simple script that runs all of the tests in the `TestCases` folder. For us it looks like this:
+  
+  ```APL
+        RunTests;htmlFilename;verbose;option
+        ⍝ 1. Prepares the test framework
+        ⍝ 2. Runs all test cases
+        Prepare
+        T.Run 0
+  ```
+
+* Cleanup: The counterpart of Initial, this script deals with the cleanup that every test will need. For us, it does not do anything but Tester2 complains when it is missing so it looks like this:
+
+ ```APL
+     {R}←Cleanup dummy
+
+    R←0
+ ```
+
 ### Writing New Tests
 
 New tests should be located inside of the `TestCases` folder inside of APLSource. Each new test should be called following the pattern of: "Test_\<group_name>_\<number of test>". An example of this can be seen in the test cases for [Cider itself](https://github.com/aplteam/Cider/tree/main/APLSource/TestCases):
 
 ![image](https://github.com/nunezco2/quAPL/assets/38033108/5b350e0f-bc3d-4de0-87a9-1aecc332c248)
 
+An example of a test is (Test_normalize_001)[]
+
+All tests should start with the following code:
+
+```APL
+ R←Test_normalize_001(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ <small description of the test>
+
+
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+```
+
+To evaluate an expression you need to write the conditional as an argument to the `T.PassesIf` function:
+
+```APL
+R←T.PassesIf result≡correct_vector
+```
+
+The function `T.FailsIf` also exists.
+
+
+The last line of the test should be an ok signal return:
+
+```APL
+R←T._OK
+```
+
+All together it looks like:
+
+```APL
+R←Test_normalize_001(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ Tests normalization of equal vector
+
+
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ correct_vector←(1/2*0.5)(1/2*0.5)
+ result←#.quapl.mlt.normalize 1 1
+
+ R←T.PassesIf result≡correct_vector
+
+ R←T._OK
+```
 
 ### Running Tests
 
@@ -126,4 +212,5 @@ When working with complicated workspaces, it is very helpful to have the workspa
 # TODO:
 - [ ] Revise that you do not need to manually install `LINK` because it is installed with `Tatin` or `Cider`.
 - [ ] How you create a new `Cider` project from scratch.
-- [ ] Add images showing the settings
+- [ ] Add images showing the settings.
+- [ ] Add link to the test once the PR gets approved.
