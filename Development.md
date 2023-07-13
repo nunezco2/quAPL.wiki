@@ -86,6 +86,31 @@ This will result in the editor being opened:
 ![image](https://github.com/nunezco2/quAPL/assets/38033108/7a66a2cf-b041-405a-84bd-a76de1ab114e)
 
 
+## Working with Tests
+
+
+
+
+# Tips & Tricks
+
+## Cool Dyalog Settings
+
+The following are just some settings and tricks to better use Dyalog that are not immediately apparent.
+
+### Auto PW
+
+Notice how when you have a long return from a statement, Dyalog starts printing in the next line even though there is extra horizontal space for it to use. To make Dyalog adapt to the horizontal space that you have, you need to have the `auto pw` in General -> Session -> Auto pw setting in general ticked.
+
+### Faster Completion
+
+Normally you need to wait for half a second before the autocomplete menu shows up. You can accelerate this by changing the setting in General -> Contextual help -> Autocomplete after \<insert number here> ms. We recommend 150 ms for a more comfortable experinece.
+
+### Workspace Explorer
+
+When working with complicated workspaces, it is very helpful to have the workspace explorer on the left. To open this go to the toolbar, View -> Show workspace Explorer.
+
+
 # TODO:
 - [ ] Revise that you do not need to manually install `LINK` because it is installed with `Tatin` or `Cider`.
 - [ ] How you create a new `Cider` project from scratch.
+- [ ] Add images showing the settings
