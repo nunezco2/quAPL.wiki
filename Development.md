@@ -17,11 +17,14 @@ The main difference between the 2, is who uses what. A user looking to just use 
 
 To install Cider we first need to install Tatin. For that instructions on how to do that, please follow the [Installing Tatin](https://github.com/nunezco2/quAPL/wiki#installing-tatin) section.
 
-Once we have Tatin loaded into our workspace we cam install Cider in the same `MyUCMDs` folder with the following command:
+Once we have Tatin loaded into our workspace we can install Cider in the same `MyUCMDs` folder with the following command:
 
 ```APL
       ]Tatin.InstallPackages [tatin]Cider [MyUCMDs]
 ```
+
+> **Warning**
+> You need to have the specific version 3.1 of the .NET framework installed for this work properly. Look [here](#installation-of-link) for more information.
 
 ## Installation of APLGit2
 
@@ -42,8 +45,20 @@ After installing both `Cider` and `APLGit2`, and creating the script, `MyUCMDs` 
 With the script looking something like this (keep in mind that the code might change due to bugfixes and `Tatin` updates):
 ![image](https://github.com/nunezco2/quAPL/assets/38033108/2ab9d67f-3822-4828-a962-b377e68ef2bc)
  
+## LINK
+
+`LINK` is an extremely convenient tool for APL development. It has a single purpose, create a link between the Dyalog workspace and text files on disk holding the code. This means that whenever you make a change in Dyalog, `LINK` will automatically and immediately modify the corresponding file on disk and vice versa. 
+
+Because `CIDER` will create links to the projects automatically when they are loaded in the workspace, we need to have `LINK` 
+
+There are a few rules and limitations:
+* Every “object” needs each own file in disk. If you are creating a new function in Dyalog, `LINK` will create a file for it. The only exception are namespaces, since those can by definition hold more objects inside them. Note that you cannot have a namespace inside another namespace, but you can have nested folders that work similarly inside Dyalog.
+* You **NEED** to have the [3.1 version](https://dotnet.microsoft.com/en-us/download/dotnet/3.1) of the .NET framework. `LINK` will not work with any other version. 
+
+For more information on `LINK`, please see the [official documentation](https://dyalog.github.io/link/3.0/)
 
 
-# TODO list:
 
-- [ ] Add somewhere that you need to install aplgit2 as well to have everything work fine.
+
+# TODO:
+- [ ] Revise that you do not need to manually install `LINK` because it is installed with `Tatin` or `Cider`.
