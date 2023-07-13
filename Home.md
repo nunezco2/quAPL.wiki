@@ -45,11 +45,11 @@ Because of this, rest of this document we will assume that there is a reference 
 To do that simply copy the following commands: 
 
 ```APL
-     sng ← ##.quAPL.sng
-     mlt ← ##.quAPL.mlt
-     gates ← ##.quAPL.gates
-     circuit ← ##.quAPL.circuit 
-     show ← ##.quAPL.show
+     sng ← ##.qupal.sng
+     mlt ← ##.quapl.mlt
+     gates ← ##.quapl.gates
+     circuit ← ##.quapl.circuit 
+     show ← ##.quapl.show
 ```
 ## Creating and Manipulating Single Qubits
 
