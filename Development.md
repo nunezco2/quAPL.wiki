@@ -57,8 +57,30 @@ There are a few rules and limitations:
 
 For more information on `LINK`, please see the [official documentation](https://dyalog.github.io/link/3.0/)
 
+# Workflow
 
+## Working With Cider
+
+The first step for working with a `Cider` project is to load it into our workspace. To do that we simply run the load package command, just make sure you replace the path with your path of quapl:
+
+``` APL
+    ]CIDER.OpenProject /Users/marcosf2/Documents/github/apl/quAPL -alias=quapl 
+```
+
+Note how the first time we do this, we are creating an alias for quapl. This allows us to simplify the loading of the package next time as we only need to load quapl instead of the package itself:
+
+```APL
+    ]CIDER.OpenProject [quapl]
+```
+
+When loading the project, `CIDER` will also load all the dependencies listed in the 'packages_dev/apl-dependencies.txt' file.
+
+To edit or create new elements we simply open the editor in Dyalog like normal:
+
+```APL 
+```
 
 
 # TODO:
 - [ ] Revise that you do not need to manually install `LINK` because it is installed with `Tatin` or `Cider`.
+- [ ] How you create a new `Cider` project from scratch.
