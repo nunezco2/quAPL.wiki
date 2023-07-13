@@ -90,7 +90,10 @@ This will result in the editor being opened:
 
 ### Writing New Tests
 
-New tests should be located inside of the `TestCases` folder inside of APLSource. Each new test should be called following the pattern of: "Test_\<group_name>_\<number of test>". An example of this can be seen in the test cases for Cider iteslf
+New tests should be located inside of the `TestCases` folder inside of APLSource. Each new test should be called following the pattern of: "Test_\<group_name>_\<number of test>". An example of this can be seen in the test cases for [Cider itself](https://github.com/aplteam/Cider/tree/main/APLSource/TestCases):
+
+![image](https://github.com/nunezco2/quAPL/assets/38033108/5b350e0f-bc3d-4de0-87a9-1aecc332c248)
+
 
 ### Running Tests
 
