@@ -88,7 +88,17 @@ This will result in the editor being opened:
 
 ## Working with Tests
 
+### Writing New Tests
 
+New tests should be located inside of the `TestCases` folder inside of APLSource. Each new test should be called following the pattern of: "Test_\<group_name>_\<number of test>". An example of this can be seen in the test cases for Cider iteslf
+
+### Running Tests
+
+After loading quapl in the workspace, we can run all of the test simply by running the command: 
+
+```APL 
+    #.quapl.TestCases.RunTests
+```
 
 
 # Tips & Tricks
