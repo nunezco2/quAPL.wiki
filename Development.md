@@ -37,6 +37,7 @@ In order for Dyalog to initialize the workspace with Tatin, Cider, APLGit2 and o
 
 After installing both `Cider` and `APLGit2`, and creating the script, `MyUCMDs` folder should like this:
 
+![image](https://github.com/nunezco2/quAPL/assets/38033108/5f031f4f-20db-4083-aa44-46f4b768512c)
 
 
 
