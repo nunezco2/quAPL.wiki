@@ -12,9 +12,32 @@ In a lot of programming languages, the difference between a project and a packag
 
 The main difference between the 2, is who uses what. A user looking to just use the code will use the package 'quAPL' that they get from the Tatin package manager. A developer works with the project instead. This includes everything that the package includes with extra tests and documentation attatched to it.
 
-# Installation of Cider
+# Installation of Tools
+## Installation of Cider
 
-To install Cider we first need to install Tatin. For that instructions on how to do that, please follow the [Installing Tatin](https://github.com/nunezco2/quAPL/wiki#installing-tatin) section
+To install Cider we first need to install Tatin. For that instructions on how to do that, please follow the [Installing Tatin](https://github.com/nunezco2/quAPL/wiki#installing-tatin) section.
+
+Once we have Tatin loaded into our workspace we cam install Cider in the same `MyUCMDs` folder with the following command:
+
+```APL
+      ]Tatin.InstallPackages [tatin]Cider [MyUCMDs]
+```
+
+## Installation of APLGit2
+
+Cider requires the use of the package `APLGit2`. The installation of this is the same as the installation procedure of CIDER, simply run the following command:
+
+```APL
+      ]InstallPackages [tatin]aplgit2 [myucmds]
+```
+
+## Creation of Initialization Script
+
+In order for Dyalog to initialize the workspace with Tatin, Cider, APLGit2 and other tools necessary for development, we need to create a script that loads those tools in the `MyUCMDs` folder. For Dyalog to run it automatically, the script should be called `setup.dyalog` and live in the `MyUCMDs` folder. The code inside the script is in the code bubble of section 5.1 in the Tatin [Installing And Updating The Tatin Client](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html#There-is-no-such-script-yet), simply copy the code in the script.
+
+After installing both `Cider` and `APLGit2`, and creating the script, `MyUCMDs` folder should like this:
+
+
 
 
 # TODO list:
