@@ -78,7 +78,12 @@ When loading the project, `CIDER` will also load all the dependencies listed in 
 To edit or create new elements we simply open the editor in Dyalog like normal:
 
 ```APL 
+      )ed #.quapl.measurement.measure
 ```
+
+This will result in the editor being opened:
+
+![image](https://github.com/nunezco2/quAPL/assets/38033108/7a66a2cf-b041-405a-84bd-a76de1ab114e)
 
 
 # TODO:
