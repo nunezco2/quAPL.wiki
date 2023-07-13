@@ -39,6 +39,9 @@ After installing both `Cider` and `APLGit2`, and creating the script, `MyUCMDs` 
 
 ![image](https://github.com/nunezco2/quAPL/assets/38033108/5f031f4f-20db-4083-aa44-46f4b768512c)
 
+With the script looking something like this (keep in mind that the code might change due to bugfixes and `Tatin` updates):
+![image](https://github.com/nunezco2/quAPL/assets/38033108/2ab9d67f-3822-4828-a962-b377e68ef2bc)
+ 
 
 
 # TODO list:
