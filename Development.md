@@ -14,7 +14,7 @@ The main difference between the 2, is who uses what. A user looking to just use 
 
 # Installation of Cider
 
-To install Cider we first need to install Tatin. For that instructions on how to do that, please follow the [Installing Tatin]([Home.md#installing-tatin](https://github.com/nunezco2/quAPL/wiki#installing-tatin)) section
+To install Cider we first need to install Tatin. For that instructions on how to do that, please follow the [Installing Tatin](https://github.com/nunezco2/quAPL/wiki#installing-tatin) section
 
 
 # TODO list:
