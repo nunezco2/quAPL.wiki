@@ -2,6 +2,10 @@
 
 The following is not (yet) a thorough guide on how to develop in APL utilizing Dyalog but a guide on the things we currently know and some tips and tricks that we have learnt on the way. 
 
+> **WARNING**
+>
+> At the moment the following document is mostly an internal document that help us understand some of the tools that exists in the APL environment. All of them are subject to choose and we are migrating away from a few of them. Expect things to change.
+
 # Conceptual introduction
 
 To properly develop code in APL we first need to understand a few concepts specific to it. 

@@ -9,6 +9,72 @@ Because of the heavy use of custom glyphs (the special symbols APL uses, like `â
 Once Dyalog is installed you should see a window like this:
 <img width="1160" alt="image" src="https://github.com/nunezco2/quAPL/assets/38033108/eb8d0015-7ed1-412d-9188-ff010e70fbf4">
 
+## Installing _Cider_ and _Tatin_
+
+To get quAPL running in your computer, at the moment you need to clone the github project and load it into RIDE as a _Cider_ project. To install _Cider_ you first need to install _Tatin_ the package manager of APL.
+
+### Project vs Package
+
+In a lot of programming languages, the difference between a project and a package are not really important, often the words are interchangeable. In APL however, this is not the case. There is a conceptual difference between a project and a package, with different tools for each of them ([Tatin](https://tatin.dev/) and [Cider](https://github.com/aplteam/Cider)). 
+
+The main difference between the 2, is who uses what. A user looking to just use the code will use the package 'quAPL' that they get from the Tatin package manager. A developer works with the project instead. This includes everything that the package includes with extra tests and documentation attatched to it.
+
+### Installing _Tatin_
+
+_Tatin_ is currently hosted [here](https://github.com/aplteam/Tatin), with the installation instructions [here](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html), while we will walk you through the necessary steps to get everything running here, it might not be a bad idea to take a look into those pages yourself.
+
+To get _Tatin_ installed you need to:
+
+* Download the latest _Tatin Client_ version from [here](https://github.com/aplteam/Tatin/releases).
+* Extract the downloaded zip on the following paths (if that specific folder stucture does not exist create it):
+  * Windows: C:\Users\\<YOUR_USER_HERE>\Documents\Dyalog APL[-64] <version> Unicode Files\SessionExtensions\CiderTatin
+  * Linux: /home/<YOUR_USER_HERE>/dyalog.<version>U<bit>.files/SessionExtensions/CiderTatin
+  * MacOs: Users/<YOUR_USER_HERE>/dyalog.<version>U<bit>.files/SessionExtensions/CiderTatin
+* Once _Tatin_ is in the correct directory, we need to tell Dyalog where it is located. I am assuming that you are running Dyalog 18.2 irregardless of your OS (if you are running a separate version check instructions [here](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html#tell-dyalog-where-to-look-for-user-commands)). To do that in Dyalog run:
+  * Windows: `]SALT.Settings cmddir ",C:\Users\<YOUR_USER_HERE>\Documents\Dyalog APL-64 18.2 Unicode Files\SessionExtensions\CiderTatin" -p`
+  * Linux: `]SALT.Settings cmddir ",/home/<YOUR_USER_HERE>/dyalog.180U64.files/SessionExtensions/CiderTatin -p`
+  * MacOs: `]SALT.Settings cmddir ",/Users/<YOUR_USER_HERE>/dyalog.182U64.files/SessionExtensions/CiderTatin" -p`
+
+Once these steps are correctly followed, _Tatin_ should be ready to use, to verify you can run `]Tatin -?` and a list of available commands should appear. 
+
+> **NOTE**
+>
+> If you are not using Windows, and _Tatin_ is not initialized after restarting dyalog you might need to add a setup script. Instructions for that can be found [here](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html#on-setupdyalog)
+
+### Installing _Cider_
+
+Given that _Cider_ is simply a _Tatin_ package, we can install it directly through Dyalog executing the following command:
+
+```APL
+      ]Tatin.InstallPackages [tatin]Cider <targetFolder>
+```
+Where target folder is the same directory in which _Tatin_ is located in the previous step.
+
+To check if _Cider_ was properly installed try running `]CIDER* -?` to see if any commands show up. If it is still not working try running:
+
+```APL
+      ]UReset
+```
+
+And try again.
+
+## Loading quAPL into your workspace
+
+Once _Cider_ is installed, loading quAPL is very straightforward. Simply run the following command and follow the prompts as they appear:
+
+```APL
+      ]CIDER.OpenProject "<PATH_TO_CLONED_QUAPL_REPO>" -alias=quapl
+```
+
+> **NOTE**
+>
+> The `-alias` flag creates an alias in _Cider_, allowingus to open quapl in the future without having to specify the path every time.
+
+After following the prompts, we recommend switching your working directory to the quAPL directory but is not necessary, when running `#.quapl` the project should be loaded in your workspace.
+
+
+
+<!-- Commented until we can get quAPL in tatin 
 ## Installing Tatin
 
 Tatin is APL's package manager. With it, we will be able to install quAPL and any other APL package that are available there. For detail instructions on how to install Tatin please see their [official documentation](https://tatin.dev/Assets/docs/InstallingAndUpdatingTheTatinClient.html). If you want to get quAPL running as fast as you can, here are the steps you have to take:
@@ -17,7 +83,7 @@ Tatin is APL's package manager. With it, we will be able to install quAPL and an
 * Create the `MyUCMDs/` folder:
   * For Windows the location should be: `C:\Users\<username>\Documents\MyUCMs\`
   * For Linux and macOS the location should be: `/home/<username>/MyUCMDs/`
-* Unzip Tatin client into the newly generated folder.
+* Unzip Tatin client into the newly generated folder. 
 * From Dyalog, run: `]Tatin.Init` (you do this by typing the command in the editor and pressing enter)
 
 ## Getting quAPL Into the Workspace
@@ -29,6 +95,8 @@ Once Tatin is installed simply run:
 ```
 
 quAPL should now be usable in the current workspace.
+
+-->
 
 # Getting Started
 
