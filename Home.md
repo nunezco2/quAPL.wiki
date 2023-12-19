@@ -113,11 +113,12 @@ Because of this, rest of this document we will assume that there is a reference 
 To do that simply copy the following commands: 
 
 ```APL
-     sng ← ##.qupal.sng
-     mlt ← ##.quapl.mlt
-     gates ← ##.quapl.gates
-     circuit ← ##.quapl.circuit 
-     show ← ##.quapl.show
+     sng ← #.quapl.sng
+     mlt ← #.quapl.mlt
+     gates ← #.quapl.gates
+     circuit ← #.quapl.circuit 
+     show ← #.quapl.show
+     msmt ← #.quapl.measurement
 ```
 ## Creating and Manipulating Single Qubits
 
@@ -267,14 +268,15 @@ To do this, we can simply thread the register:
 ```APL
       vs← circuit.thread_reg reg3
       vs
+0
+0
+0
+0
 0.7071067812
 0
-0
-0
 0.7071067812
 0
-0
-0
+
 ```
 
 In the same way, sometimes we have a vector state that we wish to transform into a vector state.
@@ -283,11 +285,11 @@ To do that we simply unthread the vector state:
 ```APL
       circuit.unthread_vs vs
 ┌→┬────────────┐
-↓0│0.7071067812│
-│ │0.7071067812↓
+↓0│0           │
+│ │1           ↓
 ├─┼~──────────→┤
-│1│1           │
-│ │0           ↓
+│1│0.7071067812│
+│ │0.7071067812↓
 ├─┼~──────────→┤
 │2│1           │
 │ │0           ↓
@@ -300,7 +302,7 @@ Of course, you can have as many qubits as you want, but if you cannot measure th
 To measure a qubit in quAPL, you can simply use the `measure` function:
 
 ```APL
-      mlt.measure sng.q0
+      msmt.measure sng.q0
 ┌→──────┬─┐
 │┌→────┐│1│
 │↓┌→┬─┐││0│
@@ -340,7 +342,7 @@ When measuring qubit number 1, nothing changes:
 0
 0.7071067812
 0
-      1 mlt.measure vs
+      1 msmt.measure vs
 ┌→──────┬────────────┐
 │┌→────┐│0.7071067812│
 │↓┌→┬─┐││0           │
@@ -355,7 +357,7 @@ We can see that we measure that qubit number 1 is in the ground state and our ve
 However, when measure qubit number 0:
 
 ```APL
-      0 mlt.measure vs
+      0 msmt.measure vs
 ┌→──────┬─┐
 │┌→────┐│0│
 │↓┌→┬─┐││0│
@@ -371,7 +373,7 @@ Measuring rolls the dice for you, and chooses a specific state based on the prob
 If we measure qubit 0 in the same vector state again there is a %50 chance of getting that qubit in the ground state instead:
 
 ```APL
-      0 mlt.measure vs
+      0 msmt.measure vs
 ┌→──────┬─┐
 │┌→────┐│1│
 │↓┌→┬─┐││0│
@@ -385,6 +387,10 @@ If we measure qubit 0 in the same vector state again there is a %50 chance of ge
 For another example of how measure works, let's say I have a register with 3 qubits, all of them in a perfect superposition:
 
 ```APL
+      reg3 ← circuit.reg 3
+      reg3[1;2] ← ⊂ gates.H +.× sng.q0
+      reg3[2;2] ← ⊂ gates.H +.× sng.q0
+      reg3[3;2] ← ⊂ gates.H +.× sng.q0
       reg3
 ┌→┬────────────┐
 ↓0│0.7071067812│
@@ -401,7 +407,7 @@ For another example of how measure works, let's say I have a register with 3 qub
 We can measure qubit 1:
 
 ```APL
-      1 mlt.measure circuit.thread_reg reg3
+      1 msmt.measure circuit.thread_reg reg3
 ┌→──────┬───┐
 │┌→────┐│0.5│
 │↓┌→┬─┐││0.5│
@@ -418,7 +424,7 @@ As we can see only qubit 1 has collapsed the other 2 remain in the superposition
 We can also measure only qubits 0 and 2:
 
 ```APL
-      0 2 mlt.measure circuit.thread_reg reg3
+      0 2 msmt.measure circuit.thread_reg reg3
 ┌→──────┬────────────┐
 │┌→────┐│0.7071067812│
 │↓┌→┬─┐││0           │
@@ -437,7 +443,7 @@ We can also measure only qubits 0 and 2:
 And finally, passing no left side argument will measure all the qubits in the vector state:
 
 ```APL
-      mlt.measure circuit.thread_reg reg3
+      msmt.measure circuit.thread_reg reg3
 ┌→──────┬─┐
 │┌→────┐│0│
 │↓┌→┬─┐││1│
