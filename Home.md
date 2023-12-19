@@ -556,3 +556,66 @@ If we take the original vector state and apply a CNOT gate to qubits 0 and 2 and
 ```
 
 As we can see, both gates have been applied to the correct gates at the same time.
+
+## Running the Deutsch-Jozsa Algorithm
+
+Before running the algorithm, we first store the code in new variables for ease of reading:
+
+```APL
+      or ← #.quapl.lib.oracles.DJ
+      _DJ_ ← #.quapl.lib._DJ_
+```
+
+Let's run the Deutsch-Jozsa algorithm with 3 qubits.
+
+
+The first step is creating our vector state:
+
+```APL
+      vs ← circuit.thread_reg circuit.reg 3
+      vs
+┌→┐
+↓1│
+│0│
+│0│
+│0│
+│0│
+│0│
+│0│
+│0│
+└~┘
+```
+
+Currently we only have 2 different oracles in quAPL (more to come in the future!) which are located [here](https://github.com/nunezco2/quAPL/blob/main/APLSource/lib/oracles/DJ.apln). Because we have [implemented](https://github.com/nunezco2/quAPL/blob/main/APLSource/lib/oracles/DJ.apln) the algorithm as an operator we can run it as one, accepting as a left argument the oracle and right argument the vector state: 
+
+```APL
+      or.XOR _DJ_ vs
+┌→┐
+↓0│
+│0│
+│0│
+│1│
+│0│
+│0│
+│0│
+│0│
+└~┘
+      or.zero _DJ_ vs
+┌→┐
+↓1│
+│0│
+│0│
+│0│
+│0│
+│0│
+│0│
+│0│
+└~┘
+      
+```
+
+The return is the resulting vector state after having applied the algorithm before measuring.
+
+> **WARNING**
+>
+> When writing the oracles namespace, Dyalog, will show as options multiple items, the only current ones that are actually oracles are `XOR` and `zero`. Any other object will result in the function crashing.
