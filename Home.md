@@ -72,7 +72,11 @@ Once _Cider_ is installed, loading quAPL is very straightforward. Simply run the
 
 After following the prompts, we recommend switching your working directory to the quAPL directory but is not necessary, when running `#.quapl` the project should be loaded in your workspace.
 
+After the alias is created we can simply open quAPL running the following command:
 
+```APL
+      ]CIDER.OpenProject [quapl]  
+```
 
 <!-- Commented until we can get quAPL in tatin 
 ## Installing Tatin
